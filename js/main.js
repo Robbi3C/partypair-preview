@@ -16,6 +16,7 @@ import { initInstaGrid } from './insta-grid.js';
 import { initChat } from './chat.js';
 import { initPolaroids } from './polaroids.js';
 import { initBooking } from './booking.js';
+import { initPicks } from './picks.js';
 
 // Width of the page scrollbar (0 on phones and overlay-scrollbar systems).
 // Modals hide it while open, and CSS pads the page by this much so
@@ -34,9 +35,25 @@ function initModal() {
   const modal = document.getElementById('inquiry-modal');
   if (!modal) return;
 
+  // Travel mode (data-open-inquiry="travel", the services page's side
+  // quest): its own title and lead, and a required "where's the party?"
+  // field. Any other opener puts the modal back to the usual enquiry.
+  const swaps = [...modal.querySelectorAll('[data-travel-text]')]
+    .map((node) => ({ node, usual: node.textContent, travel: node.dataset.travelText }));
+  const travelOnly = [...modal.querySelectorAll('[data-travel-only]')];
+  const setMode = (travel) => {
+    modal.classList.toggle('is-travel', travel);
+    for (const s of swaps) s.node.textContent = travel ? s.travel : s.usual;
+    for (const field of travelOnly) {
+      field.hidden = !travel;
+      for (const input of field.querySelectorAll('input')) input.disabled = !travel;
+    }
+  };
+
   for (const opener of document.querySelectorAll('[data-open-inquiry]')) {
     opener.addEventListener('click', (e) => {
       e.preventDefault();
+      setMode(opener.dataset.openInquiry === 'travel');
       modal.showModal();
       // Mouse users start typing straight away; on touch screens the
       // keyboard would cover half the form, so let them pick a field.
@@ -75,5 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initForms();
   trackScrollbarWidth();
   initModal();
+  initPicks();
   initMarquee();
 });

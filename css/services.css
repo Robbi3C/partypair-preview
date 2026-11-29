@@ -1,0 +1,438 @@
+/* ============================================================
+   SERVICES PAGE (services.html). Three of its bands live here:
+
+   .svc-hero   One full-bleed black-and-white photo under a dark
+               shade (the hero exception, guide §6.3), the type on
+               it, and the services band's cream rising in as a tide
+               wave.
+   .svc        Cream. Eight services as taped prints (guide §6.2) in
+               two staggered columns, each with an "add to my
+               weekend" toggle (js/picks.js).
+   .svc-plan   Seafoam, the closing CTA. The type stack, then a taped
+               paper card of choices that mirror the toggles; picks
+               go into the enquiry form.
+
+   The Side Quest band between .svc and .svc-plan is side-quest.css.
+   ============================================================ */
+
+/* ---------- Washi tape (the same tape as the booking card, booking.css) ---------- */
+.tape {
+  position: absolute;
+  top: -0.95rem;
+  z-index: 2;
+  width: 7rem;
+  height: 1.75rem;
+  background:
+    repeating-linear-gradient(135deg, rgb(var(--paper-rgb) / 0.35) 0 6px, transparent 6px 12px),
+    var(--tape, var(--butter));
+  opacity: 0.88;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   HERO
+   The photo fills the whole hero in black and white under a
+   near-black shade, and the type sits on it: paper, petal script.
+   About two-thirds the height of the earlier photo-band hero
+   (capped at 44.5rem); the content wins on short screens. The
+   services band's cream rises into it as a tide wave.
+   ============================================================ */
+.svc-hero {
+  --wave-h: 76px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(calc(15.5rem + 32.2vw), 44.5rem);
+  overflow: clip;
+  background: var(--ink);
+}
+.svc-hero__intro {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: clamp(7.5rem, 11vw, 8rem);                /* clears the fixed header pill */
+  padding-bottom: calc(var(--wave-h) + clamp(1.5rem, 3vw, 2.5rem));
+  text-align: center;
+  color: var(--paper);
+  text-shadow: 0 1px 18px rgb(var(--shadow-rgb) / 0.35);
+}
+.svc-hero h1 {
+  line-height: 0.95;
+  color: var(--paper);
+}
+.svc-hero h1 .script {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.04em;
+  font-size: 1.12em;
+  line-height: 0.8;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--petal);
+  rotate: -4deg;
+}
+
+.svc-hero__lead {
+  max-width: 36rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+}
+
+/* a quiet jump link, as "See how it works" on the homepage */
+.svc-hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: clamp(0.75rem, 1.6vw, 1.25rem);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.svc-hero__jump-arrow { color: var(--petal); transition: transform var(--dur-quick) var(--ease-out); }
+.svc-hero__jump:hover .svc-hero__jump-arrow { transform: translateY(3px); }
+.svc-hero__jump:hover .svc-hero__jump-text { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* ---------- The photo: the whole ground (the hero exception, guide §6.3) ---------- */
+.svc-hero__photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--ink);
+}
+.svc-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  filter: grayscale(1) contrast(1.08);
+}
+/* a near-neutral shade (ink pushed toward black, so the photo stays
+   black and white rather than going navy), heavier behind the type */
+.svc-hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, rgba(14, 18, 24, 0.32), transparent 70%),
+    linear-gradient(to bottom, rgba(14, 18, 24, 0.55), rgba(14, 18, 24, 0.38) 45%, rgba(14, 18, 24, 0.6));
+  pointer-events: none;
+}
+/* the cream of the band below rises into the photo */
+.svc-hero__photo .wave { z-index: 1; }
+.svc-hero__photo .wave path { fill: var(--cream); }
+
+@media (max-width: 47.5em) {
+  .svc-hero { --wave-h: 38px; }
+}
+
+/* ============================================================
+   THE SERVICES
+   ============================================================ */
+.svc {
+  background: var(--cream);
+  padding-top: clamp(3rem, 6vw, 4.5rem);   /* the hero's wave already gives air */
+}
+.svc__head {
+  max-width: 44rem;
+  margin: 0 auto clamp(3.5rem, 7vw, 5.5rem);
+  text-align: center;
+}
+.svc__head h2 {
+  color: var(--punch);
+}
+.svc__head h2 .script {
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 0.8;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--pear-deep);
+  rotate: -4deg;
+}
+.svc__head .lead { max-width: 34rem; margin: 1.1rem auto 0; }
+
+/* two columns, the right one dropped by --stagger, like prints laid
+   out on a table; the grid's bottom padding makes room for the drop */
+.svc__grid {
+  --stagger: clamp(3rem, 7vw, 6.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  row-gap: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: var(--stagger);
+}
+.svc-item:nth-child(even) { translate: 0 var(--stagger); }
+/* the jump target lands clear of the fixed header */
+.svc-item { scroll-margin-top: 6rem; }
+
+/* ---------- The print: paper border, square corners, no tilt (§6.2);
+   its partner is the washi tape across its top edge ---------- */
+.svc-item__print {
+  position: relative;
+  margin: 0 0 clamp(1.375rem, 2.2vw, 1.75rem);
+  padding: 9px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+.svc-item__photo { overflow: hidden; aspect-ratio: 3 / 2; background: var(--sand); }
+.svc-item__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s var(--ease-out);
+}
+.svc-item:hover .svc-item__photo img { scale: 1.035; }
+
+/* tape: four looks, repeating, so no two neighbours match */
+.svc-item:nth-child(4n + 1) .tape { --tape: var(--butter); left: 12%; rotate: -5deg; }
+.svc-item:nth-child(4n + 2) .tape { --tape: var(--pear); right: 14%; rotate: 4deg; }
+.svc-item:nth-child(4n + 3) .tape { --tape: var(--seaglass); left: 50%; translate: -50% 0; rotate: -2deg; }
+.svc-item:nth-child(4n + 4) .tape { --tape: var(--butter); right: 20%; rotate: 6deg; }
+
+/* ---------- The words ---------- */
+.svc-item__text { padding-inline: 0.25rem; }
+.svc-item__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+/* the number in display Punch, 24px (Punch's floor on cream) */
+.svc-item__num {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--punch);
+}
+.svc-item__label .caps {
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  color: var(--pear-deep);
+}
+.svc-item h3 {
+  margin-bottom: 0.75rem;
+  line-height: 1.02;
+  color: var(--ink);
+}
+.svc-item__text > p:not([class]) { max-width: 34em; }
+.svc-item__note { margin-top: 0.5rem; font-size: var(--text-small); color: var(--ink-muted); }
+
+/* ---------- "Add to my weekend" (built by js/picks.js) ----------
+   A caps text button: a ring with a plus that fills and ticks when
+   picked. The label swaps; aria-pressed carries the state. */
+.svc-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  margin-top: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-caps);
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pear-deep);
+  cursor: pointer;
+  transition: gap var(--dur-quick) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.svc-add__text {
+  padding-block: 0.2rem;
+  border-bottom: 1.5px solid currentColor;
+}
+.svc-add:hover { gap: 0.9rem; }
+.svc-add:hover .svc-add__text { color: var(--pear-deeper); }
+.svc-add[aria-pressed='false'] .svc-add__on,
+.svc-add[aria-pressed='true'] .svc-add__off { display: none; }
+.svc-add[aria-pressed='true'] .svc-add__text { border-bottom-color: transparent; }
+
+/* the ring, shared with the picker's choices */
+.pick-ring {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+.pick-ring svg { width: 60%; height: 60%; overflow: visible; }
+.pick-ring path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pick-ring .i-tick { display: none; }
+[aria-pressed='true'] > .pick-ring { background: var(--pear-deep); border-color: var(--pear-deep); color: var(--paper); }
+[aria-pressed='true'] > .pick-ring .i-plus { display: none; }
+[aria-pressed='true'] > .pick-ring .i-tick { display: block; }
+.svc-add:hover > .pick-ring { background: var(--petal); }
+.svc-add[aria-pressed='true']:hover > .pick-ring { background: var(--pear-deeper); }
+/* the tick lands with a small pop */
+[aria-pressed='true'] > .pick-ring { animation: pick-pop 0.32s var(--ease-out); }
+@keyframes pick-pop { 40% { scale: 1.18; } }
+
+/* tablets: still two across, a shallower drop */
+@media (max-width: 63.75em) {
+  .svc__grid { --stagger: 3rem; column-gap: 2rem; }
+  .svc-item__photo { aspect-ratio: 4 / 3; }
+}
+/* phones: one column, no drop */
+@media (max-width: 47.5em) {
+  .svc__grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+    margin-inline: auto;
+    padding-bottom: 0;
+    row-gap: 3.25rem;
+  }
+  .svc-item:nth-child(even) { translate: none; }
+  .svc-item__photo { aspect-ratio: 3 / 2; }
+  .svc-item__print { padding: 7px; }
+}
+
+/* ============================================================
+   YOUR PICKS (closing CTA)
+   ============================================================ */
+.svc-plan {
+  position: relative;
+  overflow-x: clip;
+  background: var(--seafoam);
+  padding-block: calc(var(--space-section) + 2.5rem) calc(var(--space-section) + 3.5rem);
+}
+/* Side Quest hangs down into it; the footer's colour rises from below */
+.svc-plan .wave--top path { fill: var(--side-quest-bg); }
+.svc-plan .wave--bottom path { fill: var(--footer-bg); }
+
+.svc-plan__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+.svc-plan__kicker {
+  margin-bottom: 0.9rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+}
+/* Pear deep on Seafoam (guide §4.3): Punch is too pale here */
+.svc-plan h2 {
+  max-width: 11em;
+  color: var(--pear-deep);
+}
+.svc-plan__lead { max-width: 30rem; margin-top: 1.25rem; font-size: var(--text-lead); line-height: 1.6; }
+.svc-plan__note {
+  display: inline-block;
+  margin-top: 1.75rem;
+  font-size: clamp(2.25rem, 3.4vw, 2.75rem);
+  color: var(--seaglass-deep);
+  rotate: -3deg;
+}
+
+/* ---------- The picker card: paper, taped, a little tilted ---------- */
+.picker-wrap { position: relative; justify-self: center; width: min(100%, 33rem); }
+.picker {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.375rem, 3vw, 2.375rem) clamp(1.5rem, 2.6vw, 2rem);
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(44, 106, 99, 0.18), 0 2px 6px rgb(var(--shadow-rgb) / 0.08);
+  rotate: 1.25deg;
+}
+.picker .tape { left: 50%; translate: -50% 0; rotate: -3deg; width: 7.5rem; }
+.picker h3 { font-size: var(--text-card-title); line-height: 1.05; color: var(--ink); }
+.picker__sub { margin: 0.5rem 0 1.25rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+
+.picker__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.choice .pick-ring { width: 1.375rem; height: 1.375rem; color: var(--ink-muted); }
+.choice:hover { border-color: var(--pear); }
+.choice[aria-pressed='true'] { border-color: var(--pear-deep); background: color-mix(in srgb, var(--petal) 55%, var(--paper)); }
+.choice[aria-pressed='true'] .pick-ring { color: var(--paper); }
+
+.picker__count {
+  min-height: 1.5em;
+  margin: 1rem 0 1rem;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+.picker__count.has-picks { color: var(--ink); }
+.picker__btn { width: 100%; }
+.picker__btn .arr { display: inline-block; transition: transform var(--dur-quick) var(--ease-out); }
+.picker__btn:hover .arr { transform: translateX(5px); }
+.picker__fine { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; text-align: center; color: var(--ink-muted); }
+
+/* a line drawing tucked behind the card's top corner, as in the booking band */
+.svc-plan__art {
+  position: absolute;
+  z-index: 0;
+  top: -3.5rem;
+  right: -3.75rem;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  color: var(--seaglass-deep);
+  opacity: 0.45;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/Stamps/icons/gift-bag.png') center / contain no-repeat;
+          mask: url('../assets/Stamps/icons/gift-bag.png') center / contain no-repeat;
+  rotate: 14deg;
+  pointer-events: none;
+}
+
+@media (max-width: 63.75em) {
+  .svc-plan__inner { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .svc-plan__head { max-width: 36rem; }
+  .svc-plan__note-arrow { display: none; }   /* the card is below now, not beside */
+  .picker-wrap { width: min(100%, 32rem); }
+  .svc-plan__art { right: -1.25rem; }
+}
+@media (max-width: 47.5em) {
+  .picker { rotate: 0.75deg; }
+  /* phones: the choices wrap as pills, each as wide as its name */
+  .picker__choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .picker__choices { gap: 0.45rem 0.4rem; }
+  .choice { width: auto; min-height: 2.75rem; gap: 0.45rem; padding: 0.4rem 0.8rem 0.4rem 0.5rem; border-radius: var(--radius-pill); font-size: var(--text-small); }
+  .choice .pick-ring { width: 1.25rem; height: 1.25rem; }
+  .picker { padding-inline: 1.125rem; }
+  .svc-plan__art { width: 5.5rem; top: -2.75rem; right: -0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-item__photo img { transition: none; }
+  [aria-pressed='true'] > .pick-ring { animation: none; }
+}

@@ -23,7 +23,12 @@
   --ink-muted: #4f5b6c;
   --line: #e2d6c4;
   --focus: #2b6ca3;
-  --hairline: rgba(31, 48, 71, 0.16);
+  --hairline: rgb(var(--shadow-rgb) / 0.16);
+  /* print papers: prints and film are never quite the page's paper */
+  --print: #fefdfa;
+  --print-warm: #fcfbf7;
+  --print-grey: #f8f6f1;
+  --film: #fdfbf7;
 
   /* ---------- Colour roles: what a colour DOES, not what it is ----------
      Sections read these instead of a named colour, so a palette can give
@@ -74,12 +79,24 @@
      Fraunces at 800, half-soft (owner pick 2026-11-26, over Black 900) */
   --display-axes: 'SOFT' 50, 'wght' 800;
 
-  --text-hero: clamp(2.9rem, 10vw, 6.75rem);
-  --text-h2: clamp(2.25rem, 3.6vw, 3.25rem);
-  --text-h3: clamp(1.375rem, 2.2vw, 1.875rem);
-  --text-lead: clamp(1.0625rem, 1.3vw, 1.09375rem);
-  --text-body: 1.0625rem;
-  --text-small: 0.875rem;
+  /* The type scale. The homepage set it; every page uses it. Sections
+     never set their own heading or copy sizes: base.css applies these to
+     h1-h4, .caps and body, and components use the named roles below.
+     docs/design-guide.md §4.3 lists them; scripts/check-tokens.mjs flags
+     any font-size that isn't one of them. */
+  --text-hero-max: 4.125rem;                                   /* 66px: the homepage hero headline */
+  --text-hero: clamp(2.5rem, 6vw, var(--text-hero-max));       /* h1: every page's hero / page head */
+  --text-h2: clamp(2.25rem, 3.6vw, 3.25rem);                   /* h2: every section headline, 36-52px */
+  --text-h3: clamp(1.375rem, 2.2vw, 1.875rem);                 /* h3: card and sub-section titles, 22-30px */
+  --text-card-title: clamp(1.75rem, 2.4vw, 2.125rem);          /* the title on a paper card (booking plan, picker), 28-34px */
+  --text-h4: clamp(1.125rem, 1.5vw, 1.3rem);                   /* h4: step titles in a list, 18-21px */
+  --text-article-h2: clamp(1.7rem, 4.5vw, 2.4rem);             /* h2 inside long-form prose (guide.html) */
+  --text-kicker: clamp(2.25rem, 1.9rem + 1.2vw, 2.875rem);     /* script kicker over a headline, 36-46px */
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.09375rem);            /* lead paragraph, 17-17.5px */
+  --text-body: 1.0625rem;                                      /* body copy, 17px (16px on phones) */
+  --text-small: 0.875rem;                                      /* small print, notes, 14px */
+  --text-caps: 0.9375rem;                                      /* caps line, 15px */
+  --text-label: 0.75rem;                                       /* small caps label / eyebrow, 12px */
 
   /* ---------- Layout ---------- */
   --space-section: clamp(4rem, 9vw, 6rem);
@@ -92,8 +109,10 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
-  --lift: 0 10px 28px rgba(31, 48, 71, 0.14);
-  --shadow-card: 0 0 0 1px rgba(31, 48, 71, 0.08);
+  --paper-rgb: 255 253 248;       /* paper, as channels: see-through paper is rgb(var(--paper-rgb) / alpha) */
+  --shadow-rgb: 31 48 71;          /* ink, as channels: every shadow is rgb(var(--shadow-rgb) / alpha) */
+  --lift: 0 10px 28px rgb(var(--shadow-rgb) / 0.14);
+  --shadow-card: 0 0 0 1px rgb(var(--shadow-rgb) / 0.08);
   --shadow-pop: var(--lift);
 
   /* ---------- Motion ---------- */

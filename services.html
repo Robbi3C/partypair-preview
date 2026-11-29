@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Services — Bachelorette Décor &amp; Concierge, Cape Cod | The Party Pair</title>
-  <meta name="description" content="Bride room décor, balloon garlands, fridge stocking, welcome carts, gift-bag assembly and more — custom bachelorette setups across Cape Cod.">
+  <title>Services — Bachelorette Décor &amp; Rental Setup, Cape Cod | The Party Pair</title>
+  <meta name="description" content="Rental décor, the bride's room, photo corners, welcome bags, a stocked fridge and custom details: pick what you love and we'll set it up in your Cape Cod rental before the girls arrive.">
   <link rel="canonical" href="https://www.thepartypair.com/services">
   <meta name="theme-color" content="#fbf5ec">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All the good stuff — The Party Pair services">
+  <meta property="og:description" content="Pre-arrival bachelorette décor and extras on Cape Cod. Pick what you love; we'll set it up before you arrive.">
+  <meta property="og:url" content="https://www.thepartypair.com/services">
+  <meta property="og:image" content="https://www.thepartypair.com/assets/img/deck-floats.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="assets/img/pear.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +23,33 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/placeholders.css">
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/side-quest.css">
-  <link rel="stylesheet" href="css/finale.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Bachelorette party decorating and rental setup",
+    "provider": { "@type": "LocalBusiness", "name": "The Party Pair", "url": "https://www.thepartypair.com/", "email": "partypairinfo@gmail.com" },
+    "areaServed": { "@type": "Place", "name": "Cape Cod, Massachusetts" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Bachelorette décor and extras",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rental décor" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The bride's room" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Photo-ready corners" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Decks and outdoor spaces" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Welcome bags and gifts" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fridge stocking" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Styled carts and stations" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personalized details" } }
+      ]
+    }
+  }
+  </script>
 </head>
 <body data-page="services">
 
@@ -26,13 +57,137 @@
   <div data-partial="header"></div>
 
   <main id="main">
-    <!-- ============ PLACEHOLDER: What We Offer ============ -->
-    <section class="page-head">
-      <h1>What We Offer</h1>
-      <p class="lead">Placeholder: bride room decor, common area styling, tablescapes, champagne towers, fridge stocking and custom extras, each with real photography, a short description and an option to inquire.</p>
+    <!-- ============ Hero (css/services.css) ============
+         One full-bleed photo, shown black and white under a dark shade (the
+         guide's hero exception, §6.3), the type on it, and the services
+         band's cream rising into it.
+         PLACEHOLDER photo: swap for a real Party Pair setup. -->
+    <section class="svc-hero" aria-labelledby="svc-hero-title">
+      <div class="container svc-hero__intro">
+        <h1 id="svc-hero-title">All the <span class="script">good stuff.</span></h1>
+        <p class="svc-hero__lead">The rental, all dressed up. Welcome bags ready to go. The fridge stocked for the first night. Pick what you love, and we&rsquo;ll help make it happen before the girls arrive.</p>
+        <a class="caps svc-hero__jump" href="#services"><span class="svc-hero__jump-text">Scroll for the fun stuff</span> <span class="svc-hero__jump-arrow" aria-hidden="true">&darr;</span></a>
+      </div>
+      <figure class="svc-hero__photo">
+        <img src="assets/img/deck-floats.webp" alt="Beach-house deck set for a bachelorette: pastel name tumblers on a long table, a &ldquo;Katie&rsquo;s Bach Bash&rdquo; banner, pool floats and rolled towels" width="1400" height="1046" fetchpriority="high" decoding="async">
+        <svg class="wave wave--bottom" viewBox="0 0 1248 76" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1248 L1248 19.3 L1200 23.1 L1152 25.8 L1104 25.7 L1056 25.3 L1008 29.2 L960 38.3 L912 48.9 L864 54.7 L816 52.2 L768 43.7 L720 35 L672 30.6 L624 29.8 L576 28.8 L528 24.5 L480 18.4 L432 15.7 L384 20.4 L336 31.3 L288 42.8 L240 49 L192 48.3 L144 44.4 L96 42 L48 42.4 L0 42.5 Z"/></svg>
+      </figure>
     </section>
 
-    <!-- ============ PLACEHOLDER: Side quest (travel beyond the Cape) ============ -->
+    <!-- ============ The services (css/services.css; picks in js/picks.js) ============
+         One taped print per service. data-pick is the name the visitor sees
+         in the picker and in their enquiry: keep it short and the same as
+         the heading. PLACEHOLDER photos: stand-ins from assets/, swap each
+         for a real setup of that service (keep width/height in step). -->
+    <section class="section svc" id="services" aria-labelledby="svc-title">
+      <div class="container">
+        <div class="svc__head">
+          <h2 id="svc-title">Take your <span class="script">pick.</span></h2>
+          <p class="lead">Eight ways to make the weekend hers. Start with one, choose a few, or ask us to help you put it all together.</p>
+        </div>
+
+        <div class="svc__grid">
+          <article class="svc-item" id="rental-decor" data-pick="Rental décor">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Coastal%20Lobster%20Gift%20Favour%20Display.webp" alt="A dining table piled with net favour bags under a blue &ldquo;Last toast on the coast&rdquo; balloon banner, a red lobster centrepiece in the middle" width="1086" height="1448" style="object-position: 50% 30%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">01</span><span class="caps">The big reveal</span></p>
+              <h3>Rental d&eacute;cor</h3>
+              <p>Make the rental feel like the bride&rsquo;s weekend from the second everyone walks in. We&rsquo;ll help style the main space with balloons, signs and decorations that bring the whole look together. Go all out or keep it beautifully simple.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="brides-room" data-pick="The bride’s room">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Balloon-Filled%20Bedroom%20Retreat.webp" alt="A bedroom with white balloons floating over the bed, a palm-print wall and gold and white pool rings" width="1086" height="1448" style="object-position: 50% 40%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">02</span><span class="caps">Just for her</span></p>
+              <h3>The bride&rsquo;s room</h3>
+              <p>Give the guest of honor a space of her own. Think balloons over the bed, a sweet welcome and those extra details that make her room feel like the bride&rsquo;s room.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="photo-corners" data-pick="Photo-ready corners">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Love%20Is%20Brewing_%20Nikki%E2%80%99s%20Bachelorette.webp" alt="A &ldquo;Love is brewing&rdquo; banner for Nikki&rsquo;s bachelorette over a coffee bar of stacked coupes, espresso beans and a cocktail shaker" width="1122" height="1402" style="object-position: 50% 35%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">03</span><span class="caps">Camera-roll material</span></p>
+              <h3>Photo-ready corners</h3>
+              <p>Every group needs a spot where everyone ends up taking pictures. We can create a decorated backdrop or statement corner that works with your rental and the theme you have in mind.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="outdoor-spaces" data-pick="Decks &amp; outdoor spaces">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Lobster_Table.webp" alt="An outdoor table on a sunny deck set with red gingham, striped runners and a big red lobster centrepiece" width="500" height="667" style="object-position: 50% 45%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">04</span><span class="caps">Sunshine included</span></p>
+              <h3>Decks &amp; outdoor spaces</h3>
+              <p>If the rental has a great deck, patio or pool area, let&rsquo;s use it. We can help with outdoor-friendly details, floats and little touches that make the space feel ready for the weekend.</p>
+              <p class="svc-item__note">Depends on the property and the weather.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="welcome-bags" data-pick="Welcome bags &amp; gifts">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Chintz%20Room%20with%20Sailboat%20and%20Totes.webp" alt="Canvas totes embroidered with each guest&rsquo;s name and tied with ribbons, in a floral-papered room with a model sailboat" width="600" height="800" style="object-position: 50% 75%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">05</span><span class="caps">For the whole crew</span></p>
+              <h3>Welcome bags &amp; gifts</h3>
+              <p>There&rsquo;s something so fun about finding a bag with your name on it when you arrive. We can help source, personalize and put together welcome gifts for the girls, whether you want a few thoughtful extras or something more involved.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="stocked-fridge" data-pick="Stock the fridge">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Icon-Free%20Stocked%20Fridge%20Interior.webp" alt="A rental fridge stocked before arrival: shelves of seltzers, beers, water and chilled prosecco" width="1090" height="1443" style="object-position: 50% 30%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">06</span><span class="caps">First round, sorted</span></p>
+              <h3>Stock the fridge</h3>
+              <p>Cold drinks, snacks and the essentials already waiting in the kitchen. You place the orders with the retailers we recommend; we collect them and stock up once access is arranged. A very good way to start a weekend.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="carts-stations" data-pick="Styled carts &amp; stations">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Lobster-Themed%20Blue%20and%20White%20Party%20Cart.webp" alt="A white bar cart dressed in blue and white lobster bunting, with a cocktail shaker on top and a striped pool ring and balloons beside it" width="1076" height="1461" style="object-position: 50% 45%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">07</span><span class="caps">A little extra</span></p>
+              <h3>Styled carts &amp; stations</h3>
+              <p>A welcome display, a coastal-themed cart or a place to gather the good stuff. These small setups make a big difference, especially when you want one standout detail rather than a full-room makeover.</p>
+            </div>
+          </article>
+
+          <article class="svc-item" id="personal-details" data-pick="Personalized details">
+            <figure class="svc-item__print">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="svc-item__photo"><img src="assets/PP_Images/Woven%20Straw%20Hats%20in%20a%20Sunlit%20Room.webp" alt="Woven straw cowgirl hats trimmed with pearls, stacked on a white kitchen counter" width="1090" height="1443" style="object-position: 50% 55%" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="svc-item__text">
+              <p class="svc-item__label"><span class="svc-item__num">08</span><span class="caps">It&rsquo;s all about her</span></p>
+              <h3>Personalized details</h3>
+              <p>Custom signs, colors, gifts and the little touches that make the setup feel like hers. Send us what you&rsquo;re thinking and we&rsquo;ll help work out what can be made, sourced and set up in time for the weekend.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Side quest: travel beyond the Cape (css/side-quest.css) ============ -->
     <section class="section placeholder placeholder--petal side-quest" id="side-quest">
       <!-- Film strip flush against the left edge, gently tilted, running off the
            top and bottom. Frames 1–2 are real photos; frames 3–6 are still a
@@ -70,16 +225,62 @@
             </ol>
           </div>
         </div>
+        <!-- how a trip works, then the enquiry form in its travel mode
+             (data-open-inquiry="travel": asks where the party is, js/main.js) -->
+        <div class="trip">
+          <h3 class="caps trip__title">How a trip works</h3>
+          <ol class="trip__steps">
+            <li class="trip__step">
+              <span class="trip__num" aria-hidden="true">01</span>
+              <h4>Tell us where &amp; when</h4>
+              <p>The town, the rental and the date. The islands, a drive away or a flight away.</p>
+            </li>
+            <li class="trip__step">
+              <span class="trip__num" aria-hidden="true">02</span>
+              <h4>We&rsquo;ll come back with a plan</h4>
+              <p>Availability, ideas and what getting there looks like, all in one reply.</p>
+            </li>
+            <li class="trip__step">
+              <span class="trip__num" aria-hidden="true">03</span>
+              <h4>We pack the party</h4>
+              <p>Everything travels with us, and it&rsquo;s all set up before the group arrives.</p>
+            </li>
+          </ol>
+          <div class="trip__cta">
+            <button class="btn btn--primary" data-open-inquiry="travel">Plan a trip with us <span class="arr" aria-hidden="true">→</span></button>
+            <p class="trip__note">Somewhere not on our list? Ask anyway.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section finale">
+    <!-- ============ Your picks: the closing CTA (css/services.css; js/picks.js) ============
+         Seafoam band. The type stack on the left; on the right a taped paper
+         card whose choices mirror the "add to my weekend" buttons above.
+         Picks travel into the enquiry form (hidden "services" field). -->
+    <section class="section svc-plan" id="plan" aria-labelledby="plan-title">
       <svg class="wave wave--top" viewBox="0 0 1248 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1248 L1248 30.9 L1200 30.9 L1152 27.8 L1104 25 L1056 27.5 L1008 37.1 L960 50.1 L912 59.7 L880 61.5 L832 57.4 L784 49.1 L736 42.4 L688 40.1 L640 39.8 L592 37.1 L544 30 L496 21.9 L448 18.5 L400 23.7 L352 35.6 L304 47.9 L256 54.5 L208 54.2 L160 50.6 L112 48.6 L64 49.8 L0 50.4 Z"/></svg>
-      <svg class="wave wave--bottom" viewBox="0 0 1248 76" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FC7F4" d="M0 0 H1248 L1248 19.3 L1200 23.1 L1152 25.8 L1104 25.7 L1056 25.3 L1008 29.2 L960 38.3 L912 48.9 L864 54.7 L816 52.2 L768 43.7 L720 35 L672 30.6 L624 29.8 L576 28.8 L528 24.5 L480 18.4 L432 15.7 L384 20.4 L336 31.3 L288 42.8 L240 49 L192 48.3 L144 44.4 L96 42 L48 42.4 L0 42.5 Z"/></svg>
-      <div class="container reveal">
-        <h2>Tell us what she'd love.</h2>
-        <p class="lead">Share your date and your rental — we'll design the rest around her.</p>
-        <button class="btn btn--primary" data-open-inquiry>Check your weekend</button>
+      <svg class="wave wave--bottom" viewBox="0 0 1248 76" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1248 L1248 19.3 L1200 23.1 L1152 25.8 L1104 25.7 L1056 25.3 L1008 29.2 L960 38.3 L912 48.9 L864 54.7 L816 52.2 L768 43.7 L720 35 L672 30.6 L624 29.8 L576 28.8 L528 24.5 L480 18.4 L432 15.7 L384 20.4 L336 31.3 L288 42.8 L240 49 L192 48.3 L144 44.4 L96 42 L48 42.4 L0 42.5 Z"/></svg>
+      <div class="container svc-plan__inner">
+        <div class="svc-plan__head">
+          <p class="caps svc-plan__kicker">Your weekend, your way</p>
+          <h2 id="plan-title">So, what are we doing for the bride?</h2>
+          <p class="svc-plan__lead">Found a few things you love? Perfect. You don&rsquo;t need a package or every detail figured out. Pick what sounds good and we&rsquo;ll help put the rest together.</p>
+          <p class="script svc-plan__note">we love this part<span class="svc-plan__note-arrow" aria-hidden="true"> &rarr;</span></p>
+        </div>
+        <div class="picker-wrap">
+          <span class="svc-plan__art" aria-hidden="true"></span>
+          <div class="picker">
+            <span class="tape tape--butter" aria-hidden="true"></span>
+            <h3>Pick what sounds good.</h3>
+            <p class="picker__sub">Choose as many as you like. It&rsquo;s a starting point, not a booking.</p>
+            <!-- one toggle per service, built from the cards above (js/picks.js) -->
+            <ul class="picker__choices" data-picker aria-label="Services"></ul>
+            <p class="picker__count" data-pick-count aria-live="polite">Nothing picked yet, and that&rsquo;s fine too.</p>
+            <button type="button" class="btn btn--primary picker__btn" data-open-inquiry>Check your weekend <span class="arr" aria-hidden="true">&rarr;</span></button>
+            <p class="picker__fine">No commitment. We&rsquo;ll confirm availability and talk through options.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>

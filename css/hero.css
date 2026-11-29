@@ -37,7 +37,7 @@
 }
 
 .hero {
-  --hero-h1-max: 4.125rem;   /* the largest heading on the page */
+  --hero-h1-max: var(--text-hero-max);   /* the largest heading on the page */
   --hero-h: min(100svh, 62rem);
   position: relative;
   display: grid;

@@ -1,0 +1,355 @@
+/* ============================================================
+   TRAVEL BREADCRUMB (homepage, foot of Cape Cod connections)
+   One link to services.html#side-quest, "partying beyond the Cape?".
+   PREVIEW: two treatments; js/travel-switcher.js sets data-travel on
+   <html> and only that one shows. Without JS the route shows.
+
+   Research behind it (NN/g, banner blindness): a coloured rectangle
+   dropped into content reads as an ad and gets skipped. So each treatment
+   is an object from the site's own world (a paper card, a luggage tag)
+   crossing the seam into the gallery band, never a banner, and names the
+   places so the link says where it goes. No motion.
+   ============================================================ */
+
+/* ---------- Which one shows ---------- */
+.travel-v { display: none; }
+:root:not([data-travel]) .travel-v--route,
+:root[data-travel="route"] .travel-v--route,
+:root[data-travel="tag"] .travel-v--tag { display: block; }
+
+/* ---------- The seam ----------
+   The piece hangs --tr-hang below the section's bottom edge into the
+   seafoam gallery band; that band gets the same extra room on top so
+   nothing lands on its heading. */
+:root,
+:root[data-travel="route"] { --tr-hang: 4.25rem; }
+:root[data-travel="tag"] { --tr-hang: 5.5rem; }
+
+.partners { position: relative; z-index: 1; }   /* paints over the gallery band it hangs into */
+.travel {
+  grid-column: 1 / -1;
+  order: 3;
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(-1 * var(--tr-hang));
+}
+.partners + .transform { padding-top: calc(var(--space-section) + var(--tr-hang)); }
+/* with a hanging piece the two columns don't need their full bottom air:
+   the piece itself carries the eye down */
+.partners__copy { padding-bottom: 2rem; }
+.partners__art { padding-bottom: 3.5rem; }
+
+/* ---------- Shared parts ---------- */
+.travel-v { color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.travel-v:focus-visible { outline: none; }   /* each variant rings its own paper instead */
+
+/* "See where we'll go →": caps, words underlined in pink */
+.tr-cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  font-family: var(--font-caps);
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: underline 1.5px color-mix(in srgb, var(--pear-deep) 70%, transparent);
+  text-underline-offset: 0.5em;
+}
+.tr-cta__arrow { display: inline-block; color: var(--pear-deep); }   /* inline-block keeps the underline off the arrow */
+.travel-v:is(:hover, :focus-visible) .tr-cta { text-decoration-color: var(--pear-deep); }
+
+/* washi tape, as on the booking band's plan card */
+.tr-tape {
+  position: absolute;
+  z-index: 2;
+  width: 6rem;
+  height: 1.6rem;
+  background:
+    repeating-linear-gradient(135deg, rgb(var(--paper-rgb) / 0.35) 0 6px, transparent 6px 12px),
+    var(--butter);
+  opacity: 0.9;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   ROUTE: the services page's route card, laid on its side.
+   A tilted paper card, taped down, half on the cream and half on the
+   seafoam; the travel line drawing peeks out past its right end.
+   ============================================================ */
+.travel-v--route { position: relative; width: min(100%, 66rem); }
+.tr-route__card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.75rem;
+  padding: 1.75rem 2.25rem 1.625rem 2.5rem;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 2px 4px rgb(var(--shadow-rgb) / 0.08), var(--lift);
+  rotate: -0.8deg;
+}
+.travel-v--route:focus-visible .tr-route__card { outline: 2px solid var(--focus); outline-offset: 4px; }
+.travel-v--route .tr-tape { top: -0.8rem; left: 2.25rem; rotate: -5deg; }
+
+/* travel drawing (suitcase, passport, plane) in the booking band's pink ink,
+   out past the card's right end */
+.tr-route__art {
+  position: absolute;
+  z-index: 0;
+  top: -2.5rem;
+  right: -6.25rem;
+  width: 9rem;
+  aspect-ratio: 1;
+  background: var(--booking-art-ink, var(--pear));
+  -webkit-mask: url('../assets/Stamps/travel_stamp.png') center / contain no-repeat;
+          mask: url('../assets/Stamps/travel_stamp.png') center / contain no-repeat;
+  rotate: 12deg;
+  pointer-events: none;
+}
+
+.tr-route__head { display: grid; justify-items: start; gap: 0.25rem; }
+.tr-route__kicker {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--punch);
+  rotate: -4deg;
+  translate: -0.25rem 0;
+}
+.tr-route__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 1.625rem;
+  line-height: 1.02;
+  text-transform: lowercase;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* six stops on one dashed line, pin centres joined */
+.tr-route__stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 0.5rem;
+}
+.tr-route__stops::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  border-top: 3px dashed var(--route-line);
+}
+.tr-stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.5rem;
+  text-align: center;
+}
+.tr-stop__pin {
+  position: relative;
+  z-index: 1;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 4px solid var(--paper);
+  background: var(--route-pin);
+  box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 0.18);
+}
+.tr-stop.is-home .tr-stop__pin { background: var(--route-home); }
+/* the last stop is open-ended: a ring, not a dot */
+.tr-stop.is-end .tr-stop__pin { background: var(--paper); box-shadow: inset 0 0 0 3px var(--route-pin), 0 2px 6px rgb(var(--shadow-rgb) / 0.18); }
+.tr-stop__place {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.tr-stop__how {
+  padding: 3px 8px 2px;
+  border-radius: 999px;
+  background: var(--route-chip);
+  font-family: var(--font-caps);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tr-stop.is-home .tr-stop__how { background: var(--route-home-chip); color: var(--route-home-ink); }
+
+@media (max-width: 63.75em) {
+  /* head across the top (title left, link right), the line underneath */
+  .tr-route__card { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 1.75rem 1.5rem; }
+  .tr-route__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 1.5rem; }
+  .tr-route__kicker { grid-column: 1 / -1; }
+  .tr-route__title { margin-bottom: 0; }
+  .tr-route__art { width: 7.5rem; top: -4.25rem; right: -0.5rem; }
+}
+@media (max-width: 47.5em) {
+  :root, :root[data-travel="route"] { --tr-hang: 5rem; }
+  .tr-route__card { padding: 1.375rem 1.25rem 1.375rem; rotate: -1.2deg; }
+  .tr-route__head { grid-template-columns: minmax(0, 1fr); }
+  .tr-route__head .tr-cta { order: 3; margin-top: 0.25rem; }
+  .tr-route__title { font-size: 1.4375rem; }
+  /* two rows of three; each stop draws the dash back to the one before it,
+     so a row never ends on a loose dash */
+  .tr-route__stops { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; row-gap: 0.875rem; }
+  .tr-route__stops::before { content: none; }
+  .tr-stop { gap: 0.375rem; }
+  .tr-stop:not(:nth-child(3n + 1))::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 50%;
+    width: 100%;
+    border-top: 2px dashed var(--route-line);
+  }
+  .tr-stop__pin { width: 16px; height: 16px; border-width: 3px; }
+  .tr-stop.is-end .tr-stop__pin { box-shadow: inset 0 0 0 2px var(--route-pin), 0 1px 4px rgb(var(--shadow-rgb) / 0.18); }
+  .tr-stop__place { font-size: 1rem; }
+  .tr-stop__how { display: none; }
+  .tr-route__art { width: 6rem; top: auto; bottom: -3.25rem; right: -0.25rem; rotate: -8deg; }
+}
+
+/* ============================================================
+   LUGGAGE TAG: butter tag, reinforced hole, string ends hanging,
+   across the seam.
+   ============================================================ */
+.travel-v--tag { position: relative; width: min(100%, 37rem); padding-left: 3.5rem; }   /* room for the string */
+.tr-tag__tilt {
+  position: relative;
+  display: block;
+  /* the shadow follows the clipped, punched shape (a box-shadow would be clipped away) */
+  filter: drop-shadow(0 2px 2px rgb(var(--shadow-rgb) / 0.12)) drop-shadow(0 12px 18px rgb(var(--shadow-rgb) / 0.16));
+  rotate: 2.5deg;
+}
+.travel-v--tag:focus-visible .tr-tag__card { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.tr-tag__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  padding: 1.375rem 1.75rem 1.375rem 0;
+  background:
+    linear-gradient(90deg, transparent 3.2rem, rgb(var(--shadow-rgb) / 0.08) 3.2rem 3.25rem, transparent 3.25rem),   /* the fold line by the hole */
+    var(--butter);
+  clip-path: polygon(1.9rem 0, 100% 0, 100% 100%, 1.9rem 100%, 0 calc(100% - 1.9rem), 0 1.9rem);
+  /* the hole itself: punched clean through */
+  -webkit-mask: radial-gradient(circle at 1.6rem 50%, transparent 0.5rem, #000 calc(0.5rem + 0.5px));
+          mask: radial-gradient(circle at 1.6rem 50%, transparent 0.5rem, #000 calc(0.5rem + 0.5px));
+}
+/* reinforcement ring round the hole */
+.tr-tag__hole {
+  position: absolute;
+  left: 1.6rem;                    /* the hole's centre, in the card's box */
+  top: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 0.375rem solid var(--pear);
+  box-shadow: 0 0 0 1px rgb(var(--shadow-rgb) / 0.06), inset 0 1px 1px rgb(var(--shadow-rgb) / 0.2);
+}
+/* the string through the hole, both ends trailing off to the left */
+.tr-tag__string {
+  position: absolute;
+  z-index: 2;
+  left: calc(1.6rem - 8.6rem);
+  top: calc(50% - 2.5rem);         /* viewBox (138, 40) lands on the hole */
+  width: 8.75rem;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 75%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.tr-tag__body { grid-column: 2; display: grid; justify-items: start; padding-left: 1.25rem; }
+.tr-tag__title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 1.625rem;
+  line-height: 1.02;
+  text-transform: lowercase;
+  color: var(--pear-deep);
+}
+.tr-tag__fields { display: grid; gap: 0.35rem; width: 100%; margin: 0.875rem 0 1rem; }
+.tr-tag__field {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75rem;
+  border-bottom: 1.5px dotted rgb(var(--shadow-rgb) / 0.32);
+  padding-bottom: 0.1rem;
+}
+.tr-tag__label {
+  font-family: var(--font-caps);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.tr-tag__value {
+  font-family: var(--font-script);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.travel-v--tag .tr-cta { justify-self: end; }
+
+/* side by side, the tag sits under the prints: give it clear air below
+   them so it doesn't feel squashed (stacked, the copy sits between) */
+@media (min-width: 63.8125em) {
+  :root[data-travel="tag"] .partners__art { padding-bottom: clamp(5.5rem, 7.5vw, 7rem); }
+}
+@media (max-width: 47.5em) {
+  :root[data-travel="tag"] { --tr-hang: 5rem; }
+  .travel-v--tag { padding-left: 2.75rem; }
+  .tr-tag__card {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 1.125rem 1.125rem 1.125rem 0;
+    background: linear-gradient(90deg, transparent 2.6rem, rgb(var(--shadow-rgb) / 0.08) 2.6rem 2.65rem, transparent 2.65rem), var(--butter);
+    clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 1.5rem 100%, 0 calc(100% - 1.5rem), 0 1.5rem);
+    -webkit-mask: radial-gradient(circle at 1.35rem 50%, transparent 0.44rem, #000 calc(0.44rem + 0.5px));
+            mask: radial-gradient(circle at 1.35rem 50%, transparent 0.44rem, #000 calc(0.44rem + 0.5px));
+  }
+  .tr-tag__hole { left: 1.35rem; width: 1.5rem; height: 1.5rem; border-width: 0.32rem; }
+  .tr-tag__string { left: calc(1.35rem - 4.45rem); top: calc(50% - 1.3rem); width: 4.5rem; }
+  .tr-tag__body { padding-left: 0.875rem; }
+  .tr-tag__title { font-size: 1.3125rem; }
+  .tr-tag__field { grid-template-columns: 4.1rem minmax(0, 1fr); column-gap: 0.4rem; }
+  .tr-tag__label { font-size: 0.5625rem; letter-spacing: 0.12em; white-space: nowrap; }
+  .tr-tag__value { font-size: 1.1875rem; }
+  .travel-v--tag .tr-cta { justify-self: start; }
+}
+
+/* ============================================================
+   The preview switcher (js/travel-switcher.js): a second group in the
+   palette bar along the top (css/palettes.css styles the buttons).
+   Delete with the losing variant.
+   ============================================================ */
+.pal-bar__group { display: contents; }
+.pal-bar__sep {
+  flex: none;
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.5rem;
+  background: rgb(var(--paper-rgb) / 0.3);
+}
+.pal-bar__group button { padding-inline: 0.7rem; }   /* no colour chips in this group */
+.pal-bar__group button[aria-pressed="true"] { background: var(--petal); border-color: var(--petal); color: #14243a; }
+/* narrower screens: drop the two labels so both groups fit (the divider still splits them) */
+@media (max-width: 87.5em) { .pal-bar__label { display: none; } }

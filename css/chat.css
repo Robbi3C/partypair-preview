@@ -68,9 +68,9 @@
   max-width: 100%;
   padding: 0.8em 1.2em;
   border-radius: 1.3em 1.3em 1.3em 0.35em;
-  background: rgba(255, 253, 248, 0.94);
+  background: rgb(var(--paper-rgb) / 0.94);
   backdrop-filter: blur(8px) saturate(1.2);
-  box-shadow: 0 1px 1px rgba(31, 48, 71, 0.126), 0 4px 10px rgba(31, 48, 71, 0.154), 0 14px 28px rgba(31, 48, 71, 0.126);
+  box-shadow: 0 1px 1px rgb(var(--shadow-rgb) / 0.126), 0 4px 10px rgb(var(--shadow-rgb) / 0.154), 0 14px 28px rgb(var(--shadow-rgb) / 0.126);
   font-size: 1rem;
   line-height: 1.45;
   rotate: var(--tilt, 0deg);
@@ -164,7 +164,7 @@ html.js .chat-stack[data-chat-ready] .chat-bubble[data-chat-wait].is-in { opacit
   padding: 0.75rem 0.9rem;
   border-radius: 22px 22px 22px 6px;
   background: var(--paper);
-  box-shadow: 0 6px 16px rgba(31, 48, 71, 0.1);
+  box-shadow: 0 6px 16px rgb(var(--shadow-rgb) / 0.1);
   translate: 0 -100%;      /* sits on the bottom edge of the message it stands in for */
   opacity: 0;
   transition: opacity 0.2s var(--ease-out);

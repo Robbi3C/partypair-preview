@@ -31,12 +31,14 @@
   <link rel="stylesheet" href="css/booking.css">
   <link rel="stylesheet" href="css/reviews.css">
   <link rel="stylesheet" href="css/partners.css">
+  <link rel="stylesheet" href="css/travel-flash.css">
   <link rel="stylesheet" href="css/insta-grid.css">
   <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/finale.css">
   <!-- PALETTE PREVIEW: remove these two lines (and both files) once a palette is chosen -->
   <link rel="stylesheet" href="css/palettes.css">
   <script src="js/palette-switcher.js"></script>
+  <script src="js/travel-switcher.js"></script>
 
   <script type="application/ld+json">
   {
@@ -233,11 +235,56 @@
         </div>
       </div>
       <div class="partners__copy">
-        <h2>Cape Cod connections.<br class="partners__br"> Minus the research spiral.</h2>
+        <h2>Cape Cod connections.</h2>
         <p class="caps partners__caps">The ones we'd book for our own friends</p>
         <p>Skip the endless tabs. We love sharing our favorite Cape Cod spots and local businesses&mdash;the ones we&rsquo;d recommend to our own friends. From places to eat to talented makers who can add something special to the weekend, we&rsquo;ve got some great people for you to meet.</p>
         <p>Looking for something specific? Ask us. We can point you toward our favorites and, where possible, introduce you to the right local partner. Think of it as having a friend on the Cape who already knows where to start.</p>
         <a class="btn btn--seaglass partners__btn" href="partners.html">Meet our favorites <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- ============ Travel breadcrumb → services.html#side-quest (css/travel-flash.css) ============
+           PREVIEW: two treatments, one shown at a time by js/travel-switcher.js
+           (data-travel on <html>; ?travel=route|tag). Keep the winner; delete
+           the other, the switcher and their CSS. -->
+      <div class="travel">
+        <!-- route: a paper card carrying the services page's route, laid on its side -->
+        <a class="travel-v travel-v--route" href="services.html#side-quest">
+          <span class="tr-route__art" aria-hidden="true"></span>
+          <span class="tr-route__card">
+            <span class="tr-tape" aria-hidden="true"></span>
+            <span class="tr-route__head">
+              <span class="tr-route__kicker">Side quest?</span>
+              <span class="tr-route__title">Partying beyond the Cape?</span>
+              <span class="tr-cta">See where we&rsquo;ll go <span class="tr-cta__arrow" aria-hidden="true">→</span></span>
+            </span>
+            <span class="tr-route__stops" role="list" aria-label="Where we travel">
+              <span class="tr-stop is-home" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">cape cod</span><span class="tr-stop__how">home base</span></span>
+              <span class="tr-stop" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">nantucket</span><span class="tr-stop__how">by ferry</span></span>
+              <span class="tr-stop" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">the vineyard</span><span class="tr-stop__how">by ferry</span></span>
+              <span class="tr-stop" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">newport</span><span class="tr-stop__how">by car</span></span>
+              <span class="tr-stop" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">boston</span><span class="tr-stop__how">by car</span></span>
+              <span class="tr-stop is-end" role="listitem"><span class="tr-stop__pin" aria-hidden="true"></span><span class="tr-stop__place">&amp; beyond</span><span class="tr-stop__how">by plane</span></span>
+            </span>
+          </span>
+        </a>
+
+        <!-- luggage tag: a butter tag on a string, hanging across the seam -->
+        <a class="travel-v travel-v--tag" href="services.html#side-quest">
+          <span class="tr-tag__tilt">
+            <svg class="tr-tag__string" viewBox="0 0 140 80" aria-hidden="true"><path d="M138 39 C 118 34, 104 16, 84 21 S 52 50, 28 58"/><path d="M138 41 C 120 48, 108 66, 90 70 S 62 74, 44 79"/></svg>
+            <span class="tr-tag__card">
+              <span class="tr-tag__hole" aria-hidden="true"></span>
+              <span class="tr-tag__body">
+                <span class="tr-tag__title">Partying beyond the Cape?</span>
+                <span class="tr-tag__fields">
+                  <span class="tr-tag__field"><span class="tr-tag__label">From</span><span class="tr-tag__value">Cape Cod</span></span>
+                  <span class="tr-tag__field"><span class="tr-tag__label">To</span><span class="tr-tag__value">Nantucket, Newport, Boston &amp; beyond</span></span>
+                  <span class="tr-tag__field"><span class="tr-tag__label">Party of</span><span class="tr-tag__value">the bride + her girls</span></span>
+                </span>
+                <span class="tr-cta">See where we&rsquo;ll go <span class="tr-cta__arrow" aria-hidden="true">→</span></span>
+              </span>
+            </span>
+          </span>
+        </a>
       </div>
     </section>
 

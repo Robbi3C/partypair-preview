@@ -88,16 +88,16 @@
   padding: 3cqw 3cqw 10.5cqw;      /* thin sides and top, deep bottom lip */
   /* realistic, not aged: bright white print paper, a hairline edge and
      corners that aren't machine-perfect */
-  background: #fefdfa;
+  background: var(--print);
   border-radius: 2px 3px 2px 4px;
   box-shadow:
-    inset 0 0 0 1px rgba(31, 48, 71, 0.05),
-    0 1px 2px rgba(31, 48, 71, 0.2),
-    0 12px 26px rgba(31, 48, 71, 0.26);
+    inset 0 0 0 1px rgb(var(--shadow-rgb) / 0.05),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.2),
+    0 12px 26px rgb(var(--shadow-rgb) / 0.26);
   translate: calc(-50% + var(--x)) calc(-50% + var(--y));
   rotate: var(--r);
 }
-.polaroid:nth-of-type(even) { background: #fcfbf7; }   /* papers never quite match */
+.polaroid:nth-of-type(even) { background: var(--print-warm); }   /* papers never quite match */
 .polaroid img {
   display: block;
   width: 100%;
@@ -122,8 +122,8 @@
   inset: 3cqw 3cqw 10.5cqw;        /* exactly the photo: same values as the padding */
   background:
     linear-gradient(var(--scuff, 112deg), transparent 47%, rgba(255, 255, 255, 0.12) 49.5%, transparent 52%),
-    radial-gradient(ellipse at center, transparent 70%, rgba(31, 48, 71, 0.1) 100%);
-  box-shadow: inset 0 0 0 1px rgba(31, 48, 71, 0.08);
+    radial-gradient(ellipse at center, transparent 70%, rgb(var(--shadow-rgb) / 0.1) 100%);
+  box-shadow: inset 0 0 0 1px rgb(var(--shadow-rgb) / 0.08);
   pointer-events: none;
 }
 .polaroid:nth-of-type(2) { --scuff: 64deg; }

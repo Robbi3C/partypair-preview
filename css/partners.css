@@ -10,7 +10,7 @@
 .partners {
   display: grid;
   /* the two columns sit together as a centred pair, a set gap apart */
-  grid-template-columns: minmax(0, 46rem) minmax(0, 28rem);   /* 46rem fits "Minus the research spiral." on one line from 1440px up */
+  grid-template-columns: minmax(0, 46rem) minmax(0, 28rem);
   justify-content: center;
   column-gap: clamp(3rem, 8.5vw, 8rem);
   padding-inline: var(--gutter);
@@ -32,11 +32,11 @@
   inset: 0;
   margin: 0;
   padding: 4% 4% 16%;
-  background: #fefdfa;
-  box-shadow: 0 2px 4px rgba(31, 48, 71, 0.16), 0 14px 30px rgba(31, 48, 71, 0.22);
+  background: var(--print);
+  box-shadow: 0 2px 4px rgb(var(--shadow-rgb) / 0.16), 0 14px 30px rgb(var(--shadow-rgb) / 0.22);
 }
 .partners__print--back { rotate: -7deg; translate: -4% 3%; }
-.partners__print--mid { rotate: 5deg; translate: 3% -2%; background: #f8f6f1; }
+.partners__print--mid { rotate: 5deg; translate: 3% -2%; background: var(--print-grey); }
 .partners__print--front { rotate: -2deg; }
 .partners__print img {
   display: block;
@@ -59,7 +59,7 @@
   rotate: 8deg;
   text-align: center;
   color: var(--badge-ink);
-  filter: drop-shadow(0 6px 10px rgba(31, 48, 71, 0.18));
+  filter: drop-shadow(0 6px 10px rgb(var(--shadow-rgb) / 0.18));
 }
 .partners__badge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .partners__badge path { fill: var(--badge-fill); stroke: var(--paper); stroke-width: 5px; }
@@ -84,10 +84,7 @@
   padding-block: clamp(4rem, 7vw, 6rem);
   text-align: center;
 }
-/* two lines on desktop: a set break after "connections.", sized so the
-   second line fits the column; stacked layouts wrap naturally */
-.partners__copy h2 { color: var(--punch); font-size: clamp(2.25rem, 3.4vw, 3.125rem); text-wrap: balance; }
-@media (max-width: 63.75em) { .partners__br { display: none; } }
+.partners__copy h2 { color: var(--punch); }
 .partners__caps { margin-top: 1.25rem; color: var(--caps-accent); }
 .partners__copy p:not(.caps) { max-width: 38em; margin: 1rem auto 0; color: var(--ink); text-wrap: balance; }
 .partners__btn { margin-top: 1.75rem; }   /* a Sea glass pill (components.css) */

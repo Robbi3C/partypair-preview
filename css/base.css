@@ -52,6 +52,7 @@ h1, h2, h3, h4 {
 h1 { font-size: var(--text-hero); }
 h2 { font-size: var(--text-h2); }
 h3 { font-size: var(--text-h3); letter-spacing: 0; }
+h4 { font-size: var(--text-h4); line-height: 1.15; letter-spacing: 0; }
 
 p { text-wrap: pretty; }
 
@@ -64,7 +65,7 @@ p { text-wrap: pretty; }
 .caps {
   font-family: var(--font-caps);
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: var(--text-caps);
   line-height: 1.7;
   letter-spacing: 0.16em;
   text-transform: uppercase;

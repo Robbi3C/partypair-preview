@@ -199,7 +199,7 @@
   height: var(--pal-bar);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;   /* centred, but scrolls from the start when it overflows */
   gap: 0.5rem;
   padding: 0 1rem;
   background: #14243a;

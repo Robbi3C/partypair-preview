@@ -23,7 +23,7 @@
 }
 
 .faq-item {
-  border-bottom: 1.5px solid rgba(31, 48, 71, 0.16);
+  border-bottom: 1.5px solid rgb(var(--shadow-rgb) / 0.16);
   interpolate-size: allow-keywords;
 }
 .faq-item summary {

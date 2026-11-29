@@ -78,7 +78,7 @@
 }
 /* card headings fit one line at every three-across width (no balancing,
    which split "we decorate / the rental." in two); top-aligned and centred */
-.wwd-card h3 { margin-bottom: 0.875rem; text-align: center; font-size: clamp(1.375rem, 2vw, 1.75rem); color: var(--punch); line-height: 1.05; text-wrap: wrap; }
+.wwd-card h3 { margin-bottom: 0.875rem; text-align: center; color: var(--punch); line-height: 1.05; text-wrap: wrap; }
 .wwd-card__body > p:not([class]) { line-height: 1.6; }
 
 /* Examples: a quiet caps line under a hairline, the items split by the
